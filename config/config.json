@@ -1,0 +1,14 @@
+{
+  "banxicoUrl": "https://www.banxico.org.mx/monspei/mostrarInformacion.do",
+  "scraperIntervalSeconds": 30,
+  "historyRetentionDays": 10,
+  "alertThresholdSeconds": 60,
+  "operationStartHour": 9,
+  "operationEndHour": 18,
+  "maxFetchAttempts": 5,
+  "backoffInitialMs": 1000,
+  "backoffMaxMs": 32000,
+  "requestTimeoutMs": 45000,
+  "rateLimitWindowMs": 900000,
+  "rateLimitMax": 100
+}

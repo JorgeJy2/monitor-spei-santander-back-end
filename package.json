@@ -1,0 +1,33 @@
+{
+  "name": "spei-monitor",
+  "version": "1.0.0",
+  "description": "Monitor en tiempo real del estado de conexión de instituciones al SPEI (Banxico)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "mailtrap:demo": "node src/demo/runMailtrapDemo.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "spei",
+    "banxico",
+    "monitor",
+    "websocket"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "mongoose": "^8.7.0",
+    "node-cron": "^3.0.3",
+    "mailtrap": "^4.5.1",
+    "nodemailer": "^7.0.7",
+    "winston": "^3.14.2",
+    "ws": "^8.18.0"
+  }
+}

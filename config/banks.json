@@ -1,0 +1,34 @@
+{
+  "banks": [
+    {
+      "key": "COMPARTAMOS",
+      "nombre": "COMPARTAMOS",
+      "periodo": "AUTO",
+      "flag_conexion": "1"
+    },
+    {
+      "key": "CONSUBANCO",
+      "nombre": "CONSUBANCO",
+      "periodo": "AUTO",
+      "flag_conexion": "1"
+    },
+    {
+      "key": "BANORTE",
+      "nombre": "BANORTE",
+      "periodo": "AUTO",
+      "flag_conexion": "1"
+    },
+    {
+      "key": "BBVA_MEXICO",
+      "nombre": "BBVA MEXICO",
+      "periodo": "AUTO",
+      "flag_conexion": "1"
+    },
+    {
+      "key": "SANTANDER",
+      "nombre": "SANTANDER",
+      "periodo": "AUTO",
+      "flag_conexion": "1"
+    }
+  ]
+}
