@@ -11,6 +11,9 @@ const { getCurrent, getOne } = require('./controllers/statusController');
 const { getHistory } = require('./controllers/historyController');
 const { startScraperJob } = require('./jobs/scraperJob');
 const { startCleanupJob } = require('./jobs/cleanupJob');
+const { registerNotificationFacades } = require('./notifications/notificationBootstrap');
+
+registerNotificationFacades();
 
 if (!Array.isArray(config.banks) || config.banks.length !== 5) {
   logger.error('config/banks.json debe contener exactamente 5 bancos.');

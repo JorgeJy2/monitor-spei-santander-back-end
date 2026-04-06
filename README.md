@@ -89,7 +89,7 @@ No se envían heartbeats ni el estado en cada poll, solo cuando cambia el `flag_
 | Colección | Uso |
 |-----------|-----|
 | `raw_logs` | Respuesta cruda de Banxico + metadatos (`document`, `httpStatus`, `contentType`, `createdAt`) |
-| `connections` | Estado actual por banco (`flag_conexion`, `disconnectedAt`, `alertEmailSent`, etc.) |
+| `connections` | Estado actual por banco (`flag_conexion`, `disconnectedAt`, `lastConnectedAt`, `alertEmailSent`, `telegramAlertSent`, `periodo`, etc.) |
 | `events` | Histórico `DESCONEXION` / `RECONEXION` |
 
 Limpieza diaria a las **00:00** (hora local del servidor): borra `raw_logs` y `events` más antiguos que `historyRetentionDays`.

@@ -4,7 +4,9 @@ const Connection = require('../models/Connection');
 const Event = require('../models/Event');
 const { parseBanxicoPayload, normalizeNombre } = require('../utils/responseParser');
 const { logger } = require('../utils/logger');
-const { sendDisconnectAlert } = require('./emailService');
+const {
+  evaluateDisconnectionThresholds,
+} = require('../notifications/disconnectionNotificationService');
 
 function tryParseJson(text) {
   const t = String(text || '').trim();
@@ -77,15 +79,22 @@ async function applyBankState(bank, inst, rawParsed, broadcast) {
       flag_conexion: newFlag,
       periodo,
       disconnectedAt: newFlag === '0' ? now : null,
+      lastConnectedAt: newFlag === '1' ? now : null,
       alertEmailSent: false,
+      telegramAlertSent: false,
     });
     return;
   }
 
   if (conn.flag_conexion === newFlag) {
-    await maybeSendThresholdEmail(conn, bank, now);
+    if (newFlag === '1') {
+      conn.lastConnectedAt = now;
+    }
+    evaluateDisconnectionThresholds(conn, bank, now);
     if (periodo && periodo !== conn.periodo) {
       conn.periodo = periodo;
+    }
+    if (conn.isModified()) {
       await conn.save();
     }
     return;
@@ -98,9 +107,12 @@ async function applyBankState(bank, inst, rawParsed, broadcast) {
   if (newFlag === '0') {
     conn.disconnectedAt = now;
     conn.alertEmailSent = false;
+    conn.telegramAlertSent = false;
   } else {
     conn.disconnectedAt = null;
     conn.alertEmailSent = false;
+    conn.telegramAlertSent = false;
+    conn.lastConnectedAt = now;
   }
 
   await conn.save();
@@ -125,26 +137,6 @@ async function applyBankState(bank, inst, rawParsed, broadcast) {
   };
   broadcast(payload);
   logger.info(`Cambio ${type} ${bank.key}: ${prev} -> ${newFlag}`);
-}
-
-async function maybeSendThresholdEmail(conn, bank, now) {
-  if (!conn || conn.flag_conexion !== '0' || !conn.disconnectedAt || conn.alertEmailSent) {
-    return;
-  }
-  const sec = (now.getTime() - conn.disconnectedAt.getTime()) / 1000;
-  if (sec < config.alertThresholdSeconds) return;
-
-  try {
-    await sendDisconnectAlert({
-      bankKey: bank.key,
-      nombre: bank.nombre,
-      disconnectedSince: conn.disconnectedAt,
-    });
-    conn.alertEmailSent = true;
-    await conn.save();
-  } catch (e) {
-    logger.error(`Error enviando email para ${bank.key}: ${e.message}`);
-  }
 }
 
 module.exports = { processBanxicoResult };

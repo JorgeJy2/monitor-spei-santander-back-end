@@ -19,6 +19,31 @@ const alertThresholdSeconds = Number(
   process.env.ALERT_THRESHOLD_SECONDS ?? fileConfig.alertThresholdSeconds ?? 60
 );
 
+const notificationEmailAfterSeconds = Number(
+  process.env.NOTIFICATION_EMAIL_AFTER_SECONDS ??
+    fileConfig.notificationEmailAfterSeconds ??
+    alertThresholdSeconds ??
+    30
+);
+
+const notificationTelegramAfterMinutes = Number(
+  process.env.NOTIFICATION_TELEGRAM_AFTER_MINUTES ??
+    fileConfig.notificationTelegramAfterMinutes ??
+    1
+);
+
+function parseNotificationEmails() {
+  const fromEnv = (process.env.NOTIFICATION_EMAILS || '').trim();
+  if (fromEnv) {
+    return fromEnv
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  const fromFile = fileConfig.notificationEmails;
+  return Array.isArray(fromFile) ? fromFile.map(String).filter(Boolean) : [];
+}
+
 const operationStartHour = Number(
   process.env.SCRAPER_START_HOUR ?? fileConfig.operationStartHour ?? 9
 );
@@ -34,6 +59,9 @@ const EMAIL_ASSETS_BASE =
 const config = {
   ...fileConfig,
   alertThresholdSeconds,
+  notificationEmailAfterSeconds,
+  notificationTelegramAfterMinutes,
+  notificationEmails: parseNotificationEmails(),
   operationStartHour,
   operationEndHour,
   port: Number(process.env.PORT || 3000),
